@@ -192,34 +192,7 @@ A standardised approach for developing Angular applications in teams. This style
 
     *Why?* : Function context changes the `this` value, use it to avoid `.bind()` calls and scoping issues
     
-  - **ES6**: Avoid `var vm = this;` when using ES6
-
-    ```javascript
-    // avoid
-    function MainCtrl () {
-      let vm = this;
-      let doSomething = arg => {
-        console.log(vm);
-      };
-      
-      // exports
-      vm.doSomething = doSomething;
-    }
-
-    // recommended
-    function MainCtrl () {
-      
-      let doSomething = arg => {
-        console.log(this);
-      };
-      
-      // exports
-      this.doSomething = doSomething;
-      
-    }
-    ```
-
-    *Why?* : Use ES6 arrow functions when necessary to access the `this` value lexically
+  
 
   - **Presentational logic only (MVVM)**: Presentational logic only inside a controller, avoid Business logic (delegate to Services)
 
